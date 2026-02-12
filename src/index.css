@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Bellfort Bold";
+  src: url("/fonts/Bellfort Bold.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.menu {
+  transition: .3s ease;
+}
+
+* {
+  font-family: "Bellfort Bold";
+}
+
+body {
+  background-image: url(https://shibuya-bay.vercel.app/bg-1.png);
+  color: #251607;
+}
+
+.container {
+  max-width: 1500px !important;
+  padding: 0px 15px;
+  margin: 0 auto;
+}
+
+.hero-text {
+  font-size: clamp(7.5rem, -0.1935rem + 34.1935vw, 34rem);
+  font-weight: bold;
+  line-height: clamp(7.5rem, -0.1935rem + 34.1935vw, 34rem);
+  text-align: center;
+}
+
+.fil {
+  filter: brightness(1) sepia(10%) saturate(400%);
+  width: 100%;
+}
+
+.plans-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-areas:
+    "box1 box2 box3"
+    "box1 box4 box5";
+  gap: 20px;
+
+  /* TABLET */
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "box1 box1"
+      "box2 box3"
+      "box4 box5";
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "box1"
+      "box2"
+      "box3"
+      "box4"
+      "box5";
+  }
+
+  div {
+    min-height: 400px;
+    border: 3px solid black;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    padding: 20px;
+    overflow: hidden;
+    transition: 0.3s ease;
+
+    &:hover {
+      section {
+        transform: translateY(0) !important;
+      }
+
+      h1 {
+        font-size: 45px;
+      }
+    }
+
+    h1 {
+      text-transform: uppercase;
+      font-size: 40px;
+      color: #fff0e1;
+      transition: 0.3s ease;
+    }
+
+    section {
+      transform: translateY(45px);
+      transition: 0.3s ease;
+    }
+
+    p {
+      color: #ccc;
+    }
+  }
+}
+
+.box1 {
+  grid-area: box1;
+  background-image: url("/plans-1.png");
+}
+
+.box2 {
+  grid-area: box2;
+  background-image: url("/plans-2.png");
+}
+
+.box3 {
+  grid-area: box3;
+  background-image: url("/plans-3.png");
+}
+
+.box4 {
+  grid-area: box4;
+  background-image: url("/plans-4.png");
+
+  section {
+    transform: translateY(70px) !important;
+    transition: 0.3s ease;
+  }
+}
+
+.box5 {
+  grid-area: box5;
+  background-image: url("/plans-5.png");
+}
+
+.team {
+  display: grid;
+  grid-template-columns: 9fr 1fr;
+  align-items: end;
+  gap: 100px;
+
+  @media (max-width:768px) {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: clamp(4rem, -0.0827rem + 18.1452vw, 18.0625rem);
+  }
+
+  img {
+    width: 100%;
+  }
+
+  .card1 {
+    background-image: url("/team-2.png");
+    border: 3px solid black;
+    background-size: cover;
+    height: 300px;
+  }
+
+  .card2 {
+    background-size: cover;
+    border: 3px solid black;
+    background-image: url("/team-4.png");
+    height: 300px;
+  }
+
+  .card3 {
+    background-image: url("/team-1.png");
+    height: 300px;
+    background-size: cover;
+    border: 3px solid black;
+  }
+
+  .card4 {
+    background-image: url("/team-3.png");
+    height: 300px;
+    background-size: cover;
+    border: 3px solid black;
+  }
+}
